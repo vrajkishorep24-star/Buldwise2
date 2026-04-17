@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction Planning System - AI-Powered Project Estimation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-hard-hat"></i>
+                    <h1>Construction Planning System</h1>
+                </div>
+                <div class="tagline">AI-Powered Project Estimation & Planning</div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-calculator"></i> Project Parameters</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="projectForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="area">
+                                        <i class="fas fa-ruler-combined"></i>
+                                        Built-up Area (sq yards)
+                                    </label>
+                                    <input type="number" id="area" name="area" min="100" max="10000" value="1000"
+                                        required>
+                                    <small class="help-text">Total construction area in square yards</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="floors">
+                                        <i class="fas fa-building"></i>
+                                        Number of Floors
+                                    </label>
+                                    <select id="floors" name="floors" required>
+                                        <option value="1">G+0 (Ground Floor Only)</option>
+                                        <option value="2">G+1 (Ground + 1 Floor)</option>
+                                        <option value="3" selected>G+2 (Ground + 2 Floors)</option>
+                                        <option value="4">G+3 (Ground + 3 Floors)</option>
+                                        <option value="5">G+4 (Ground + 4 Floors)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="timeline">
+                                        <i class="fas fa-clock"></i>
+                                        Desired Timeline (days) - Optional
+                                    </label>
+                                    <input type="number" id="timeline" name="timeline" min="30" max="365"
+                                        placeholder="Auto-calculated">
+                                    <small class="help-text">Leave empty for automatic calculation</small>
+                                </div>
+                            </div>
+
+                            <!-- Wage Rates Section -->
+                            <div class="section-divider">
+                                <h3><i class="fas fa-users"></i> Daily Wage Rates (₹)</h3>
+                                <button type="button" class="toggle-btn" onclick="toggleSection('wageRates')">
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                            </div>
+                            <div id="wageRates" class="collapsible-section">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="masonWage">Mason</label>
+                                        <input type="number" id="masonWage" value="800" min="500" max="2000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="helperWage">Helper</label>
+                                        <input type="number" id="helperWage" value="600" min="400" max="1500">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="steelWorkerWage">Steel Worker</label>
+                                        <input type="number" id="steelWorkerWage" value="900" min="600" max="2000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="carpenterWage">Carpenter</label>
+                                        <input type="number" id="carpenterWage" value="850" min="600" max="2000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="supervisorWage">Supervisor</label>
+                                        <input type="number" id="supervisorWage" value="1200" min="800" max="3000">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Material Costs Section -->
+                            <div class="section-divider">
+                                <h3><i class="fas fa-cube"></i> Material Costs</h3>
+                                <button type="button" class="toggle-btn" onclick="toggleSection('materialCosts')">
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                            </div>
+                            <div id="materialCosts" class="collapsible-section">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="steelCost">Steel (₹/kg)</label>
+                                        <input type="number" id="steelCost" value="65" min="50" max="100">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cementCost">Cement (₹/bag)</label>
+                                        <input type="number" id="cementCost" value="350" min="300" max="500">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sandCost">Sand (₹/cubic ft)</label>
+                                        <input type="number" id="sandCost" value="50" min="30" max="80">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="aggregateCost">Aggregate (₹/cubic ft)</label>
+                                        <input type="number" id="aggregateCost" value="45" min="30" max="70">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="waterCost">Water (₹/liter)</label>
+                                        <input type="number" id="waterCost" value="0.5" min="0.1" max="2" step="0.1">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-magic"></i>
+                                    Generate Construction Plan
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                                    <i class="fas fa-redo"></i>
+                                    Reset
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading-indicator hidden">
+                <div class="spinner"></div>
+                <p>Generating your construction plan...</p>
+                <div class="loading-progress">
+                    <div class="progress-bar"></div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <div class="results-header">
+                    <h2><i class="fas fa-clipboard-list"></i> Construction Plan Results</h2>
+                    <div class="results-actions">
+                        <button class="btn btn-sm btn-primary" onclick="exportPDF()">
+                            <i class="fas fa-file-pdf"></i> Export PDF
+                        </button>
+                        <button class="btn btn-sm btn-secondary" onclick="exportJSON()">
+                            <i class="fas fa-download"></i> Export JSON
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Tabs -->
+                <div class="tabs-container">
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="showTab('overview', event)">
+                            <i class="fas fa-home"></i> Overview
+                        </button>
+                        <button class="tab-btn" onclick="showTab('predictions', event)">
+                            <i class="fas fa-chart-line"></i> Predictions
+                        </button>
+                        <button class="tab-btn" onclick="showTab('risks', event)">
+                            <i class="fas fa-exclamation-triangle"></i> Risks
+                        </button>
+                        <button class="tab-btn" onclick="showTab('simulator', event)">
+                            <i class="fas fa-flask"></i> What-If
+                        </button>
+                        <button class="tab-btn" onclick="showTab('strategy', event)">
+                            <i class="fas fa-chess"></i> Strategy
+                        </button>
+                        <button class="tab-btn" onclick="showTab('workers', event)">
+                            <i class="fas fa-users"></i> Workers
+                        </button>
+                        <button class="tab-btn" onclick="showTab('costs', event)">
+                            <i class="fas fa-rupee-sign"></i> Costs
+                        </button>
+                        <button class="tab-btn" onclick="showTab('materials', event)">
+                            <i class="fas fa-cubes"></i> Materials
+                        </button>
+                        <button class="tab-btn" onclick="showTab('blueprint', event)">
+                            <i class="fas fa-drafting-compass"></i> Blueprint
+                        </button>
+                        <button class="tab-btn" onclick="showTab('schedule', event)">
+                            <i class="fas fa-tasks"></i> Schedule
+                        </button>
+                        <button class="tab-btn" onclick="showTab('ai-insights', event)">
+                            <i class="fas fa-brain"></i> AI Analysis
+                        </button>
+                    </div>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content">
+                        <!-- Overview Tab -->
+                        <div id="overview" class="tab-pane active">
+                            <div class="overview-grid">
+                                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-ruler-combined"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <h3 id="overviewArea">-</h3>
+                                        <p>Total Area</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-building"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <h3 id="overviewFloors">-</h3>
+                                        <p>Floors</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <h3 id="overviewTimeline">-</h3>
+                                        <p>Project Duration</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <h3 id="overviewWorkers">-</h3>
+                                        <p>Total Workers</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-rupee-sign"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <h3 id="overviewCost">-</h3>
+                                        <p>Total Cost</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <h3 id="overviewCostPerYard">-</h3>
+                                        <p>Cost per sq yard</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Workers Tab -->
+                        <div id="workers" class="tab-pane">
+                            <div class="worker-grid">
+                                <div class="worker-card">
+                                    <div class="worker-icon">
+                                        <i class="fas fa-hard-hat"></i>
+                                    </div>
+                                    <div class="worker-details">
+                                        <h3>Masons</h3>
+                                        <p class="worker-count" id="masonCount">-</p>
+                                        <p class="worker-desc">Skilled workers for masonry work</p>
+                                    </div>
+                                </div>
+                                <div class="worker-card">
+                                    <div class="worker-icon">
+                                        <i class="fas fa-hands-helping"></i>
+                                    </div>
+                                    <div class="worker-details">
+                                        <h3>Helpers</h3>
+                                        <p class="worker-count" id="helperCount">-</p>
+                                        <p class="worker-desc">Assist skilled workers</p>
+                                    </div>
+                                </div>
+                                <div class="worker-card">
+                                    <div class="worker-icon">
+                                        <i class="fas fa-tools"></i>
+                                    </div>
+                                    <div class="worker-details">
+                                        <h3>Steel Workers</h3>
+                                        <p class="worker-count" id="steelWorkerCount">-</p>
+                                        <p class="worker-desc">Reinforcement and steel work</p>
+                                    </div>
+                                </div>
+                                <div class="worker-card">
+                                    <div class="worker-icon">
+                                        <i class="fas fa-hammer"></i>
+                                    </div>
+                                    <div class="worker-details">
+                                        <h3>Carpenters</h3>
+                                        <p class="worker-count" id="carpenterCount">-</p>
+                                        <p class="worker-desc">Woodwork and formwork</p>
+                                    </div>
+                                </div>
+                                <div class="worker-card">
+                                    <div class="worker-icon">
+                                        <i class="fas fa-clipboard-check"></i>
+                                    </div>
+                                    <div class="worker-details">
+                                        <h3>Supervisors</h3>
+                                        <p class="worker-count" id="supervisorCount">-</p>
+                                        <p class="worker-desc">Project supervision</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Tab -->
+                        <div id="timeline" class="tab-pane">
+                            <div class="timeline-container">
+                                <div class="timeline-stats">
+                                    <div class="timeline-stat">
+                                        <i class="fas fa-calendar-day"></i>
+                                        <div>
+                                            <h3 id="timelineDays">-</h3>
+                                            <p>Total Days</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-stat">
+                                        <i class="fas fa-calendar-week"></i>
+                                        <div>
+                                            <h3 id="timelineWeeks">-</h3>
+                                            <p>Total Weeks</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-stat">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <div>
+                                            <h3 id="timelineMonths">-</h3>
+                                            <p>Total Months</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="timeline-chart">
+                                    <canvas id="timelineChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Costs Tab -->
+                        <div id="costs" class="tab-pane">
+                            <div class="cost-container">
+                                <div class="cost-summary">
+                                    <h3>Total Cost Breakdown</h3>
+                                    <div class="total-cost">
+                                        ₹<span id="totalCost">-</span>
+                                    </div>
+                                </div>
+                                <div class="cost-chart">
+                                    <canvas id="costChart"></canvas>
+                                </div>
+                                <div class="cost-details">
+                                    <div class="cost-item">
+                                        <div class="cost-label">
+                                            <i class="fas fa-users"></i> Labor Cost
+                                        </div>
+                                        <div class="cost-value">₹<span id="laborCost">-</span></div>
+                                        <div class="cost-percentage" id="laborPercentage">-%</div>
+                                    </div>
+                                    <div class="cost-item">
+                                        <div class="cost-label">
+                                            <i class="fas fa-cubes"></i> Material Cost
+                                        </div>
+                                        <div class="cost-value">₹<span id="materialCost">-</span></div>
+                                        <div class="cost-percentage" id="materialPercentage">-%</div>
+                                    </div>
+                                    <div class="cost-item">
+                                        <div class="cost-label">
+                                            <i class="fas fa-chart-pie"></i> Overhead
+                                        </div>
+                                        <div class="cost-value">₹<span id="overheadCost">-</span></div>
+                                        <div class="cost-percentage" id="overheadPercentage">-%</div>
+                                    </div>
+                                    <div class="cost-item">
+                                        <div class="cost-label">
+                                            <i class="fas fa-shield-alt"></i> Contingency
+                                        </div>
+                                        <div class="cost-value">₹<span id="contingencyCost">-</span></div>
+                                        <div class="cost-percentage" id="contingencyPercentage">-%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Materials Tab -->
+                        <div id="materials" class="tab-pane">
+                            <div class="materials-grid">
+                                <div class="material-card">
+                                    <div class="material-icon steel">
+                                        <i class="fas fa-bars"></i>
+                                    </div>
+                                    <div class="material-details">
+                                        <h3>Steel</h3>
+                                        <p class="material-quantity" id="steelQuantity">-</p>
+                                        <p class="material-unit">kg</p>
+                                    </div>
+                                </div>
+                                <div class="material-card">
+                                    <div class="material-icon cement">
+                                        <i class="fas fa-cube"></i>
+                                    </div>
+                                    <div class="material-details">
+                                        <h3>Cement</h3>
+                                        <p class="material-quantity" id="cementQuantity">-</p>
+                                        <p class="material-unit">bags (50kg each)</p>
+                                    </div>
+                                </div>
+                                <div class="material-card">
+                                    <div class="material-icon sand">
+                                        <i class="fas fa-mountain"></i>
+                                    </div>
+                                    <div class="material-details">
+                                        <h3>Sand</h3>
+                                        <p class="material-quantity" id="sandQuantity">-</p>
+                                        <p class="material-unit">cubic ft</p>
+                                    </div>
+                                </div>
+                                <div class="material-card">
+                                    <div class="material-icon aggregate">
+                                        <i class="fas fa-gem"></i>
+                                    </div>
+                                    <div class="material-details">
+                                        <h3>Aggregate</h3>
+                                        <p class="material-quantity" id="aggregateQuantity">-</p>
+                                        <p class="material-unit">cubic ft</p>
+                                    </div>
+                                </div>
+                                <div class="material-card">
+                                    <div class="material-icon water">
+                                        <i class="fas fa-tint"></i>
+                                    </div>
+                                    <div class="material-details">
+                                        <h3>Water</h3>
+                                        <p class="material-quantity" id="waterQuantity">-</p>
+                                        <p class="material-unit">liters</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Blueprint Tab -->
+                        <div id="blueprint" class="tab-pane">
+                            <div class="blueprint-container">
+                                <div class="blueprint-controls">
+                                    <button class="btn btn-sm" onclick="zoomBlueprint(1.2)">
+                                        <i class="fas fa-search-plus"></i> Zoom In
+                                    </button>
+                                    <button class="btn btn-sm" onclick="zoomBlueprint(0.8)">
+                                        <i class="fas fa-search-minus"></i> Zoom Out
+                                    </button>
+                                    <button class="btn btn-sm" onclick="resetBlueprintZoom()">
+                                        <i class="fas fa-compress"></i> Reset
+                                    </button>
+                                </div>
+                                <div class="blueprint-viewport">
+                                    <canvas id="blueprintCanvas"></canvas>
+                                </div>
+                                <div class="blueprint-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-color living-room"></div>
+                                        <span>Living Room</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color bedroom"></div>
+                                        <span>Bedroom</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color kitchen"></div>
+                                        <span>Kitchen</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color bathroom"></div>
+                                        <span>Bathroom</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color dining"></div>
+                                        <span>Dining Room</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Schedule Tab -->
+                        <div id="schedule" class="tab-pane">
+                            <div class="schedule-container">
+                                <div class="schedule-filter">
+                                    <label for="weekFilter">Filter by week:</label>
+                                    <select id="weekFilter" onchange="filterSchedule()">
+                                        <option value="all">All Weeks</option>
+                                    </select>
+                                </div>
+                                <div class="schedule-timeline" id="scheduleTimeline">
+                                    <!-- Schedule items will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Predictions Tab -->
+                        <div id="predictions" class="tab-pane">
+                            <div class="predictions-container">
+                                <div class="predictions-header">
+                                    <i class="fas fa-chart-line"></i>
+                                    <h3>AI-Powered Predictions</h3>
+                                    <span class="ai-badge">Powered by Granite AI</span>
+                                </div>
+                                <div class="predictions-grid">
+                                    <div class="prediction-card cost-prediction">
+                                        <div class="prediction-icon">
+                                            <i class="fas fa-rupee-sign"></i>
+                                        </div>
+                                        <div class="prediction-content">
+                                            <h4>Cost Prediction</h4>
+                                            <div class="prediction-value" id="predCost">-</div>
+                                            <div class="prediction-range">
+                                                <span class="optimistic"><i class="fas fa-arrow-down"></i> <span
+                                                        id="predCostOpt">-</span></span>
+                                                <span class="pessimistic"><i class="fas fa-arrow-up"></i> <span
+                                                        id="predCostPess">-</span></span>
+                                            </div>
+                                            <div class="confidence-meter">
+                                                <div class="confidence-bar" id="costConfidence"></div>
+                                                <span id="costConfidenceText">-% confidence</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="prediction-card time-prediction">
+                                        <div class="prediction-icon">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                        <div class="prediction-content">
+                                            <h4>Timeline Prediction</h4>
+                                            <div class="prediction-value" id="predTime">-</div>
+                                            <div class="prediction-range">
+                                                <span class="optimistic"><i class="fas fa-arrow-down"></i> <span
+                                                        id="predTimeOpt">-</span> days</span>
+                                                <span class="pessimistic"><i class="fas fa-arrow-up"></i> <span
+                                                        id="predTimePess">-</span> days</span>
+                                            </div>
+                                            <div class="confidence-meter">
+                                                <div class="confidence-bar" id="timeConfidence"></div>
+                                                <span id="timeConfidenceText">-% confidence</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="prediction-card manpower-prediction">
+                                        <div class="prediction-icon">
+                                            <i class="fas fa-users"></i>
+                                        </div>
+                                        <div class="prediction-content">
+                                            <h4>Manpower Prediction</h4>
+                                            <div class="prediction-value" id="predManpower">-</div>
+                                            <div class="prediction-range">
+                                                <span class="optimistic">Min: <span id="predManpowerMin">-</span></span>
+                                                <span class="pessimistic">Peak: <span
+                                                        id="predManpowerPeak">-</span></span>
+                                            </div>
+                                            <div class="confidence-meter">
+                                                <div class="confidence-bar" id="manpowerConfidence"></div>
+                                                <span id="manpowerConfidenceText">-% confidence</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ai-prediction-insights" id="predictionInsights">
+                                    <!-- AI insights will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Risk Assessment Tab -->
+                        <div id="risks" class="tab-pane">
+                            <div class="risks-container">
+                                <div class="risk-header">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <h3>Risk Assessment</h3>
+                                </div>
+                                <div class="risk-summary">
+                                    <div class="risk-score-card">
+                                        <div class="risk-score-circle" id="riskScoreCircle">
+                                            <span id="riskScore">-</span>
+                                        </div>
+                                        <div class="risk-level" id="riskLevel">-</div>
+                                        <div class="risk-counts">
+                                            <span class="high-risk"><i class="fas fa-times-circle"></i> <span
+                                                    id="highRiskCount">0</span> High</span>
+                                            <span class="medium-risk"><i class="fas fa-exclamation-circle"></i>
+                                                <span id="medRiskCount">0</span> Medium</span>
+                                            <span class="low-risk"><i class="fas fa-check-circle"></i> <span
+                                                    id="lowRiskCount">0</span> Low</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="risk-list" id="riskList">
+                                    <!-- Risks will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- What-If Simulator Tab -->
+                        <div id="simulator" class="tab-pane">
+                            <div class="simulator-container">
+                                <div class="simulator-header">
+                                    <i class="fas fa-flask"></i>
+                                    <h3>What-If Scenario Simulator</h3>
+                                </div>
+                                <div class="simulator-controls">
+                                    <div class="scenario-selector">
+                                        <label>Select Scenario:</label>
+                                        <select id="scenarioType">
+                                            <option value="timeline_reduction">Reduce Timeline</option>
+                                            <option value="timeline_extension">Extend Timeline</option>
+                                            <option value="workforce_increase">Increase Workforce</option>
+                                            <option value="workforce_decrease">Decrease Workforce</option>
+                                            <option value="material_cost_increase">Material Cost Increase</option>
+                                            <option value="material_cost_decrease">Material Cost Decrease</option>
+                                            <option value="wage_increase">Wage Increase</option>
+                                            <option value="add_floor">Add Floor(s)</option>
+                                            <option value="area_change">Change Area</option>
+                                        </select>
+                                    </div>
+                                    <div class="adjustment-control">
+                                        <label>Adjustment: <span id="adjustmentValue">20</span>%</label>
+                                        <input type="range" id="adjustmentSlider" min="5" max="50" value="20"
+                                            oninput="updateAdjustment()">
+                                    </div>
+                                    <button class="btn btn-primary" onclick="runSimulation()">
+                                        <i class="fas fa-play"></i> Run Simulation
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="runAllScenarios()">
+                                        <i class="fas fa-layer-group"></i> Compare All
+                                    </button>
+                                </div>
+                                <div class="simulation-results" id="simulationResults">
+                                    <div class="no-simulation">
+                                        <i class="fas fa-flask"></i>
+                                        <p>Select a scenario and run simulation to see results</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Strategy Tab -->
+                        <div id="strategy" class="tab-pane">
+                            <div class="strategy-container">
+                                <div class="strategy-header">
+                                    <i class="fas fa-chess"></i>
+                                    <h3>Optimal Execution Strategy</h3>
+                                    <span class="ai-badge">AI Recommended</span>
+                                </div>
+                                <div class="strategy-content" id="strategyContent">
+                                    <!-- Strategy will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Insights Tab -->
+                        <div id="ai-insights" class="tab-pane">
+                            <div class="ai-insights-container">
+                                <div class="ai-header">
+                                    <i class="fas fa-brain"></i>
+                                    <h3>AI-Powered Analysis</h3>
+                                </div>
+                                <div class="ai-content" id="aiContent">
+                                    <!-- AI insights will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Construction Planning System. Powered by Pixl Minds</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/js/script.js"></script>
+</body>
+
+</html>
